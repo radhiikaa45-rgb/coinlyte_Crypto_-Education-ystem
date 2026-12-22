@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05070E;
+  --color-navy-950: #070B16;
+  --color-navy-900: #0B1020;
+  --color-navy-800: #111932;
+  --color-navy-700: #192446;
+
+  --color-electric: #2563EB;
+  --color-electric-bright: #60A5FA;
+  --color-ice: #BAE6FD;
+  --color-pure: #FFFFFF;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #05070E;
+  --surface-panel: rgba(11, 16, 32, 0.72);
+  --surface-panel-solid: #0B1020;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-hairline-hover: rgba(96, 165, 250, 0.36);
+}
+
+html {
+  background-color: #05070E;
+  color: #F1F5F9;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #05070E;
+  color: #F1F5F9;
+  overflow-x: clip;
+  letter-spacing: 0.008em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined glassmorphism surface for content below the WebGL hero */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 25, 50, 0.62) 0%,
+    rgba(9, 13, 27, 0.76) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-surface-interactive {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 25, 50, 0.56) 0%,
+    rgba(9, 13, 27, 0.72) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-surface-interactive:hover {
+  border-color: rgba(96, 165, 250, 0.38);
+  box-shadow: 0 20px 50px -24px rgba(59, 130, 246, 0.32);
+  transform: translateY(-3px);
+}
+
+/* Ambient radial lighting canvas accents (CSS-only, compositor safe) */
+.ambient-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

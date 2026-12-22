@@ -1,0 +1,6 @@
+{
+  "name": "QUANTELIGHT",
+  "description": "QUANTELIGHT is a cryptocurrency education and online learning platform making crypto fundamentals simple, smart, and accessible.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
